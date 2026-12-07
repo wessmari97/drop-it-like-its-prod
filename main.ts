@@ -33,6 +33,10 @@ if (/[\r\n]/.test(LINE)) {
   console.error('entry refusal: the line must be a single line, no line breaks allowed');
   process.exit(1);
 }
+if (LINE !== LINE.trim()) {
+  console.error('entry refusal: the line must not carry leading or trailing padding');
+  process.exit(1);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 writeFileSync(join(outDir, 'entry.txt'), LINE);
